@@ -1,5 +1,11 @@
 # Documentation release notes
 
+## 2026-11-30 — Multi-host guides (docs only) / 多宿主指南（仅文档）
+
+- Added [Codex](integrations/codex/README.md), [Meta Muse](integrations/muse/README.md) and [Grok Bot](integrations/grok/README.md) English/Chinese guides and host-navigation links. Codex includes disabled MCP TOML and an unexecuted SDK example. Muse schema gaps and Grok Bot cloud/private-network requirements are explicit.
+- 新增 Codex、Meta Muse、Grok Bot 双语指南及宿主导航；Codex 提供禁用 MCP TOML 与未执行 SDK 示例，明确 Muse schema 缺口和 Grok Bot 云端/内网前提。
+- Documentation/static examples only; no installed runtime, native compatibility, backend/model result or cost is verified. No component/package release or live configuration change. 仅文档/静态示例，不证明实际运行、兼容、后端/模型或费用，不改组件发行或真实配置。
+
 ## 2026-11-30 — WorkBuddy read-only workflow guide (docs only)
 
 - Added the [English guide](integrations/workbuddy/README.md), [Chinese guide](integrations/workbuddy/README-CN.md) and a Monitor-only MCP configuration example.

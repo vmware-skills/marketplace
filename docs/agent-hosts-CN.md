@@ -27,27 +27,15 @@
 
 各宿主的信任与审批控制不同，请通过宿主界面复核并启用；示例不会关闭调用确认。
 
-## Codex
+## Codex、Meta Muse 与 Grok Bot
 
-Codex 使用 TOML，不直接使用上面的 JSON 包装。合并到 `~/.codex/config.toml`，或受信任项目的 `.codex/config.toml`：
-
-```toml
-[mcp_servers.vmware-monitor]
-command = "uvx"
-args = ["--from", "vmware-monitor==2.6.2", "vmware-monitor-mcp"]
-```
-
-配置范围与工具控制见 [OpenAI 官方 MCP 文档](https://developers.openai.com/codex/mcp/)。
+- [Codex 桌面/CLI MCP 与 SDK 自建 Bot](../integrations/codex/README-CN.md)：默认禁用的 TOML 与未执行 SDK 示例。
+- [Meta 个人 Muse](../integrations/muse/README-CN.md)：官方私有自定义 schema 尚未核得，明确准备条件，不造配置。
+- [Grok Bot](../integrations/grok/README-CN.md)：原生 Command/Remote HTTPS 入口与云端内网前提，不混聊天/API 产品。
 
 ## WorkBuddy
 
-WorkBuddy（腾讯）在本机运行，可以连接内网 vCenter；`uvx` 和本地配置同样需要在本机可用。
-
-1. **安装技能**：在 WorkBuddy 的技能页或 [SkillHub](https://skillhub.cn) 搜索组件名（如 `vmware-monitor`），作者为 zw008。
-2. **注册 MCP**：在 WorkBuddy 的技能设置中打开 MCP 配置（`mcp.json`），把上面的 JSON 条目合并进 `mcpServers`，保留其他设置。入口名称以 WorkBuddy 当前界面为准。
-3. **先只读**：建议从 Monitor 开始。含写操作的模块可在条目里设置该模块的 `_MCP_EXPOSE` 为 `read`（如 AIops：`"env": {"VMWARE_AIOPS_MCP_EXPOSE": "read"}`），只提供只读工具，细节见各模块 setup guide。
-
-对话内容和工具返回（主机名、IP、告警等）会发送给你在 WorkBuddy 中选择的模型服务。连接生产环境前，请先确认所在组织的数据政策。
+使用[完整只读接入指南](../integrations/workbuddy/README-CN.md)，区分独立 Connector/Expert、原生字段与实际宿主验证；不要用其他宿主的通用 JSON 推定导入菜单或兼容。指南含仅 Monitor 示例与 Aria 依赖限制。
 
 ## Claude Desktop、VS Code 与 Docker
 

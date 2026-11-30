@@ -1,0 +1,6 @@
+# Merge this table; preserve other servers and host security settings.
+# Disabled until runtime, target, identity and data boundaries are approved.
+[mcp_servers.vmware-monitor]
+enabled = false
+command = "uvx"
+args = ["--offline", "--from", "vmware-monitor==2.6.2", "--with", "vmware-policy==1.25.0", "vmware-monitor", "mcp", "--expose", "read", "--transport", "stdio"]

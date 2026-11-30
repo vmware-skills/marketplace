@@ -27,27 +27,15 @@ Merge this entry into the host's existing configuration; preserve its other sett
 
 These hosts use different trust and approval controls. Review and enable the entry through your host; this example does not disable confirmations.
 
-## Codex
+## Codex, Meta Muse and Grok Bot
 
-Codex uses TOML, not the JSON wrapper above. Merge into `~/.codex/config.toml` (or trusted-project `.codex/config.toml`):
-
-```toml
-[mcp_servers.vmware-monitor]
-command = "uvx"
-args = ["--from", "vmware-monitor==2.6.2", "vmware-monitor-mcp"]
-```
-
-See [official OpenAI MCP documentation](https://developers.openai.com/codex/mcp/) for configuration scope and tool controls.
+- [Codex desktop/CLI MCP and SDK Bot](../integrations/codex/README.md): disabled TOML and an unexecuted SDK example.
+- [Meta personal Muse](../integrations/muse/README.md): private/custom schema remains unverified; preparation steps without fabricated configuration.
+- [Grok Bot](../integrations/grok/README.md): native Command/Remote HTTPS entry and cloud/private-network prerequisites, separate from chat/API products.
 
 ## WorkBuddy
 
-WorkBuddy (Tencent) runs on your machine, so it can reach an internal vCenter; `uvx` and the local configuration must be available there too.
-
-1. **Install the skill**: search the component name (for example `vmware-monitor`, author zw008) in WorkBuddy's skills page or on [SkillHub](https://skillhub.cn).
-2. **Register the MCP server**: open the MCP configuration (`mcp.json`) from WorkBuddy's skills settings and merge the JSON entry above into `mcpServers`, keeping other settings. Menu names follow the current WorkBuddy interface.
-3. **Start read-only**: begin with Monitor. For modules with write tools, set that module's `_MCP_EXPOSE` to `read` (AIops: `"env": {"VMWARE_AIOPS_MCP_EXPOSE": "read"}`) to offer read tools only; see each setup guide.
-
-Conversation content and tool results (host names, IPs, alarms) go to the model service you select in WorkBuddy. Check your organization's data policy before connecting production targets.
+Use the [full read-only integration guide](../integrations/workbuddy/README.md) for independent Connector/Expert routes and native fields versus actual host verification. Other hosts' generic JSON does not establish an import menu or compatibility. The guide includes a Monitor-only example and Aria dependency limitations.
 
 ## Claude Desktop, VS Code and Docker
 
