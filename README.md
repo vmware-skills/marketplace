@@ -72,6 +72,10 @@ Use the [host setup guide](docs/agent-hosts.md) for copyable JSON/TOML examples 
 
 </details>
 
+## WorkBuddy read-only workflows
+
+Use the [WorkBuddy guide](integrations/workbuddy/README.md) for a Monitor-first health summary, an optional Expert route and later Aria investigation. Native import/runtime remain unverified; check the documented dependency and data limits before enabling a connection. See [documentation release notes](RELEASE_NOTES.md).
+
 ## How the family fits together
 
 ![Family overview](assets/family-overview-en.svg)

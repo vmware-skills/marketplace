@@ -74,6 +74,10 @@ bash scripts/install-plugins.sh --all
 
 </details>
 
+## WorkBuddy 只读工作流
+
+[WorkBuddy 指南](integrations/workbuddy/README-CN.md)说明先 Monitor 健康摘要、可选 Expert 入口及后续 Aria 调查。实际导入/运行仍未验，启用前先核指南中的依赖与数据限制；另见[文档发布说明](RELEASE_NOTES.md)。
+
 ## 家族如何协作
 
 ![家族总览](assets/family-overview-zh.svg)
