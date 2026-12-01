@@ -1,5 +1,11 @@
 # Documentation release notes
 
+## 2026-12-01 — MCP preparation and data boundaries / MCP 制备与数据边界
+
+- Added shared English/Chinese deployment, data-flow risk/control/validation and staged Monitor preparation guidance, linked before configuration in all four host guides and README/navigation.
+- 新增双语部署/数据流风险控制验证表与分阶段 Monitor 制备说明，四宿主指南和 README/导航前置入口。
+- Documentation only: no installation, runtime/configuration, credentials, tunnels, backend/model calls or component releases. 仅文档，未安装、改真实配置、读秘密、建隧道或调用后端/模型，不发组件。
+
 ## 2026-11-30 — Multi-host guides (docs only) / 多宿主指南（仅文档）
 
 - Added [Codex](integrations/codex/README.md), [Meta Muse](integrations/muse/README.md) and [Grok Bot](integrations/grok/README.md) English/Chinese guides and host-navigation links. Codex includes disabled MCP TOML and an unexecuted SDK example. Muse schema gaps and Grok Bot cloud/private-network requirements are explicit.

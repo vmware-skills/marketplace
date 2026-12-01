@@ -2,6 +2,11 @@
 
 English · [简体中文](README-CN.md) · [All hosts](../../docs/agent-hosts.md)
 
+## Deployment and data boundaries
+
+Grok Bot commands run on its cloud computer, not automatically on your laptop or VPN. Local MCP is not a local model: prompts, arguments, tool results/errors and host-accessible files/screenshots may reach model, log/trace or sharing recipients. Read the [shared preparation and risk table](../../docs/mcp-preparation.md) first. Fix executor, read-only account/target, model/provider, minimal outbound fields, recipients/retention, hard budgets, import side effects and rollback. STDIO normally needs no port/dedicated VM; read/offline/TLS do not imply zero egress or host isolation. Check dependencies and GUI PATH before approved startup, tools/list and one bounded request; none was performed here.
+
+
 Official-document snapshot: 2026-11-30; no Grok Bot build, account, installation or live connection was tested. This is **Grok Bot**, not ordinary Grok chat, Grok Build or the Remote-MCP API. Their configuration and entitlement do not automatically transfer.
 
 ## Native route documented by the vendor

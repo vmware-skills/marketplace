@@ -1,5 +1,7 @@
 # Connect your agent host
 
+Read [deployment, data-egress risks and MCP preparation](mcp-preparation.md) before configuring a host; local MCP does not guarantee local-only data.
+
 English · [简体中文](agent-hosts-CN.md)
 
 Start with read-only VMware-Monitor. Install uv/uvx and Python 3.10+, then configure local targets and credentials using the [Monitor setup guide](https://github.com/vmware-skills/VMware-Monitor/blob/main/skills/vmware-monitor/references/setup-guide.md). The agent process must be able to find `uvx` and the local configuration. Registering tools alone does not verify a connection.

@@ -2,6 +2,11 @@
 
 English · [简体中文](README-CN.md) · [All hosts](../../docs/agent-hosts.md)
 
+## Deployment and data boundaries
+
+Muse uses a cloud computer; private custom-connector schema is still unknown. Local MCP is not a local model: prompts, arguments, tool results/errors and host-accessible files/screenshots may reach model, log/trace or sharing recipients. Read the [shared preparation and risk table](../../docs/mcp-preparation.md) first. Fix executor, read-only account/target, model/provider, minimal outbound fields, recipients/retention, hard budgets, import side effects and rollback. STDIO normally needs no port/dedicated VM; read/offline/TLS do not imply zero egress or host isolation. Check dependencies and GUI PATH before approved startup, tools/list and one bounded request; none was performed here.
+
+
 Observed 2026-11-30. This is Meta's personal **Muse**, not Muse Code or a generic Meta API. No account, build or native VMware connection was inspected. This page is a preparation guide, not a working import recipe.
 
 ## What the official sources establish

@@ -2,6 +2,11 @@
 
 [English](README.md) · 简体中文 · [文档发布说明](../../RELEASE_NOTES.md)
 
+## 部署位置与数据边界
+
+WorkBuddy 在所配置宿主执行，先核实际机器/build 和 GUI PATH。 本地 MCP 不等于本地模型；提示词、参数、工具结果/错误及宿主可读文件/截图可能发送给模型、日志/跟踪或分享接收者。先读[共用准备与风险表](../../docs/mcp-preparation-CN.md)，明确实际执行机、只读账号/target、模型/provider、最小出站字段、接收者/留存、硬预算、导入副作用与撤销。STDIO 通常无需端口/独立 VM；read/offline/TLS 均不代表零外发或宿主隔离。先核依赖与 GUI PATH，获准后才启动、列工具和做一次有界请求；本轮未实施。
+
+
 把腾讯 WorkBuddy 作为现有 VMware MCP 服务的本机入口：先完成一个限定范围的 Monitor 健康摘要，再单独规划 Aria 虚拟机性能调查。
 这是社区集成指南，不是 VMware/Broadcom 或腾讯认证。
 

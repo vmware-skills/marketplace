@@ -2,6 +2,11 @@
 
 [English](README.md) · 简体中文 · [全部宿主](../../docs/agent-hosts-CN.md)
 
+## 部署位置与数据边界
+
+桌面/CLI MCP 在 Codex 执行机运行；SDK 控制本地 Codex，不是已部署聊天服务。 本地 MCP 不等于本地模型；提示词、参数、工具结果/错误及宿主可读文件/截图可能发送给模型、日志/跟踪或分享接收者。先读[共用准备与风险表](../../docs/mcp-preparation-CN.md)，明确实际执行机、只读账号/target、模型/provider、最小出站字段、接收者/留存、硬预算、导入副作用与撤销。STDIO 通常无需端口/独立 VM；read/offline/TLS 均不代表零外发或宿主隔离。先核依赖与 GUI PATH，获准后才启动、列工具和做一次有界请求；本轮未实施。
+
+
 文档观察日期：2026-11-30。本机仅核 Codex CLI **0.169.0** 及 `mcp` / `mcp add --help`。未改配置、登录、启动服务、调用 SDK/模型或连接 VMware；SDK 实际版本、桌面 build 和运行兼容未测。
 
 ## 路线 A：桌面 / CLI MCP

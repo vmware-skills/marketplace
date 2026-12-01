@@ -2,6 +2,11 @@
 
 English · [简体中文](README-CN.md) · [Documentation release notes](../../RELEASE_NOTES.md)
 
+## Deployment and data boundaries
+
+WorkBuddy executes on its configured host; verify its actual machine/build and GUI PATH. Local MCP is not a local model: prompts, arguments, tool results/errors and host-accessible files/screenshots may reach model, log/trace or sharing recipients. Read the [shared preparation and risk table](../../docs/mcp-preparation.md) first. Fix executor, read-only account/target, model/provider, minimal outbound fields, recipients/retention, hard budgets, import side effects and rollback. STDIO normally needs no port/dedicated VM; read/offline/TLS do not imply zero egress or host isolation. Check dependencies and GUI PATH before approved startup, tools/list and one bounded request; none was performed here.
+
+
 Use Tencent WorkBuddy as a local entry point to existing VMware MCP servers: start
 with one scoped Monitor health summary, then separately plan an Aria VM performance
 investigation. This is a community integration guide, not a VMware/Broadcom or

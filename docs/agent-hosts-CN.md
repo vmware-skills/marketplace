@@ -1,5 +1,7 @@
 # 连接你的 Agent 宿主
 
+先看[部署位置、数据外发风险与 MCP 制备](mcp-preparation-CN.md)，再配置宿主；本地 MCP 不保证数据留本地。
+
 [English](agent-hosts.md) · 简体中文
 
 建议从只读 VMware-Monitor 开始。安装 uv/uvx 与 Python 3.10+，再按 [Monitor 配置指南](https://github.com/vmware-skills/VMware-Monitor/blob/main/skills/vmware-monitor/references/setup-guide.md) 配置本机目标与凭据。Agent 进程需要能找到 `uvx` 与本地配置；注册工具不等于连接已经验证。

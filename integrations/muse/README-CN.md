@@ -2,6 +2,11 @@
 
 [English](README.md) · 简体中文 · [全部宿主](../../docs/agent-hosts-CN.md)
 
+## 部署位置与数据边界
+
+Muse 使用云电脑，私有自定义 Connector schema 仍未知。 本地 MCP 不等于本地模型；提示词、参数、工具结果/错误及宿主可读文件/截图可能发送给模型、日志/跟踪或分享接收者。先读[共用准备与风险表](../../docs/mcp-preparation-CN.md)，明确实际执行机、只读账号/target、模型/provider、最小出站字段、接收者/留存、硬预算、导入副作用与撤销。STDIO 通常无需端口/独立 VM；read/offline/TLS 均不代表零外发或宿主隔离。先核依赖与 GUI PATH，获准后才启动、列工具和做一次有界请求；本轮未实施。
+
+
 观察日期 2026-11-30。产品是 Meta 个人 **Muse**，不是 Muse Code 或通用 Meta API。未检查账号/build 或 VMware 原生连接；本页是准备指南，不是可运行导入配方。
 
 ## 官方资料能说明什么
