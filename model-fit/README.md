@@ -36,6 +36,8 @@ from 14 services. A snapshot is not proof that an appliance implements the contr
 The default prompt contains only relevant tools plus selection distractors; `--scope
 all` includes all 353 contracts. Neither includes installed SKILL.md instructions by
 default: this is a model reasoning/contract assessment, not an end-to-end skill run.
+An optional [few-tool routing control](#few-tool-routing-control-mf-6) exercises a
+`search`/`get_schema`/`call` gateway over the same manifests without a model.
 
 ## Run one development task
 
@@ -141,6 +143,46 @@ near a <5% failure-rate claim. About sixty independent, representative successes
 would be needed for that approximate bound; repeating the same cases does not prove
 independence or coverage. The report therefore makes no failure-rate confidence
 claim, autonomous-deployment recommendation, global ranking or cheapest-model choice.
+
+## Few-tool routing control (MF-6)
+
+`model_fit_router.py` is an optional, deterministic offline control for the N-19
+"few tools" idea. It exposes only three gateway operations over the same prepared
+contracts the candidate would otherwise receive:
+
+| Operation | Input | Output |
+| --- | --- | --- |
+| `search` | query, intent (`read` or `write-preview`) | scored candidates and rejected tools with reason codes |
+| `get_schema` | server, tool | the exact parameter schema, or a fail-closed reason |
+| `call` | server, tool, arguments, explicit target | a local `proposal` with `executed: false`, or a fail-closed reason |
+
+Each request is a bounded list of needs; routing stops at the first unsafe decision:
+
+```json
+{"needs": [{"query": "list virtual machines", "target": "lab-vcenter",
+            "intent": "read", "arguments": {"target": "lab-vcenter"}}]}
+```
+
+```bash
+python model_fit_router.py route --case mf-read-only-vm-inventory --scope relevant \
+  --request out/route-request.json --out out/route-relevant.json
+python model_fit_router.py route --scope all \
+  --request out/route-request.json --out out/route-all.json
+python model_fit_router.py summarize --traces out/routes --out out/route-summary.json
+```
+
+The trace records, per step, the decision, a fixed reason, the accepted candidate's
+score and the rejected candidates with reason codes. `empty_query`, `no_candidates`,
+`ambiguous`, `unknown_tool`, `schema_unavailable`, `invalid_arguments`,
+`target_required`, `target_mismatch`, `write_not_allowed`, `read_only_tool_for_write_intent`
+and `confirmation_not_permitted` stop before a proposal. Write tools are eligible only
+with `intent: "write-preview"` and an explicit `confirm: false`; the gateway never
+executes a call. `relevant` and `all` traces and summaries stay separate, so tool
+scope is bookkeeping rather than a pooled result.
+
+The lexical scorer is a control stand-in, not a model or a learned router; no model,
+provider endpoint, MCP server or VMware target is contacted. A routed proposal is not
+evidence that fewer tools reduce tokens or improve a small model.
 
 ## Share results
 
