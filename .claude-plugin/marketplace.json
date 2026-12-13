@@ -99,7 +99,7 @@
         "source": "url",
         "url": "https://github.com/vmware-skills/VMware-Monitor.git"
       },
-      "description": "Read-only VMware vCenter/ESXi monitoring with 35 MCP tools. Code-level safety.",
+      "description": "Read-only VMware vCenter/ESXi monitoring with 36 MCP tools. Code-level safety.",
       "keywords": [
         "mcp",
         "monitor",
