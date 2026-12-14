@@ -14,7 +14,7 @@
         "source": "url",
         "url": "https://github.com/vmware-skills/VMware-AIops.git"
       },
-      "description": "AI-powered VMware vCenter/ESXi VM lifecycle and deployment with 61 MCP tools.",
+      "description": "AI-powered VMware vCenter/ESXi VM lifecycle and deployment with 68 MCP tools.",
       "keywords": [
         "aiops",
         "mcp",
