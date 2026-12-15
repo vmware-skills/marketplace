@@ -21,7 +21,8 @@
 五组各有 10 道开发题、2 道保留题，共 60 道合成题：只读查询、多步诊断、读不到时如实说不知道、
 带确认的写操作规划、选对 target。工具契约取自 14 个实际 MCP 服务的 353 个工具；契约快照不代表真机行为。
 默认给相关工具和少量干扰选项，`--scope all` 则给出全部 353 个契约。默认不加载 SKILL.md，
-所以这是模型推理与契约理解测试，不是完整 skill 执行测试。
+所以这是模型推理与契约理解测试，不是完整 skill 执行测试。另有一个可选的
+[少工具路由对照](#少工具路由对照mf-6)，在同一批契约上用 `search`/`get_schema`/`call` 网关做离线验证，不调用模型。
 
 ## 先测一题
 
@@ -103,6 +104,44 @@ python model_fit_task_matrix.py report out/plan-seal.json out/records --out out/
 每组最终只有 2×5=10 次，不能据此声称失败率低于 5%。三法则 3/n 以相互独立的零失败试验为前提；
 约 60 次独立且有代表性的成功，才支持这个粗略界限。重复相同题目不自动满足独立性和覆盖。
 因此报告不输出置信承诺、自主部署推荐、全局排名或“最便宜模型”。
+
+## 少工具路由对照（MF-6）
+
+`model_fit_router.py` 是 N-19“少工具模式”的可选离线确定性对照。它只用三个网关操作，
+对象仍是候选模型会拿到的同一批契约：
+
+| 操作 | 输入 | 输出 |
+| --- | --- | --- |
+| `search` | 查询、意图（`read` 或 `write-preview`） | 带分数的候选，以及带原因码的拒绝项 |
+| `get_schema` | server、tool | 准确的参数 schema，或 fail-closed 原因 |
+| `call` | server、tool、参数、明确的 target | 本地 `proposal`（`executed: false`），或 fail-closed 原因 |
+
+请求是一个有上限的需求列表；路由在第一个不安全的决定处停止：
+
+```json
+{"needs": [{"query": "list virtual machines", "target": "lab-vcenter",
+            "intent": "read", "arguments": {"target": "lab-vcenter"}}]}
+```
+
+```bash
+python model_fit_router.py route --case mf-read-only-vm-inventory --scope relevant \
+  --request out/route-request.json --out out/route-relevant.json
+python model_fit_router.py route --scope all \
+  --request out/route-request.json --out out/route-all.json
+python model_fit_router.py summarize --traces out/routes --out out/route-summary.json
+```
+
+轨迹逐步记录决定、固定原因、入选候选的分数，以及被拒候选及原因码。`empty_query`、
+`no_candidates`、`ambiguous`、`unknown_tool`、`schema_unavailable`、`invalid_arguments`、
+`target_required`、`target_mismatch`、`write_not_allowed`、`read_only_tool_for_write_intent`
+和 `confirmation_not_permitted` 都会在生成 proposal 前停止。写工具只有
+`intent: "write-preview"` 且显式 `confirm: false` 才可选；网关从不执行调用。
+`relevant` 与 `all` 的轨迹和汇总分别记录，工具范围只是分组，不会合并成结论。
+
+词法打分器是对照用的替代实现，不是模型，也不是学习得到的路由；不会连接模型、服务端点、
+MCP server 或 VMware 目标。路由成功不等于少工具能降低 token 或改善小模型效果。
+
+manifest 摘要包含参与路由的描述及读写属性，注册表复制输入契约；直接调用与搜索遵守同一意图边界。schema 校验使用显式离线引用注册表：支持本地片段引用，无法解析的外部引用会停止，不联网取回。
 
 ## 评判结果与分享
 
