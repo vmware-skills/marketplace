@@ -5,7 +5,10 @@ interface, fail-closed decisions and scope bookkeeping. It is not a learned rout
 a model answer, an execution trace or evidence that fewer tools help a small model.
 """
 
+import copy
+import io
 import json
+from unittest.mock import patch
 from pathlib import Path
 import sys
 import tempfile
@@ -266,6 +269,57 @@ class CliControls(unittest.TestCase):
             self.assertEqual(router.main(["summarize", "--traces", str(traces),
                                           "--out", str(summary)]), 0)
             self.assertEqual(set(tasks.read_json(summary)["scopes"]), {"relevant"})
+
+
+
+class ReviewControls(unittest.TestCase):
+    def test_external_schema_reference_is_refused_without_network(self):
+        external = schema()
+        external['properties']['limit'] = {'$ref': 'https://example.invalid/schema'}
+        snapshot = copy.deepcopy(FAKE_SNAPSHOT)
+        snapshot['servers'][0]['tools'][0]['inputSchema'] = external
+        registry = router.build_registry(snapshot, 'relevant')
+        with patch('urllib.request.urlopen', return_value=io.BytesIO(
+                b'{"type":"integer"}')) as retrieve:
+            result = registry.call('srv-lab', 'list_widgets',
+                                   {'target': 'lab-a', 'limit': 1}, 'lab-a', 'read')
+        self.assertEqual(result['decision'], 'stop')
+        retrieve.assert_not_called()
+
+    def test_local_schema_fragment_is_still_supported(self):
+        local = schema()
+        local['$defs'] = {'count': {'type': 'integer'}}
+        local['properties']['limit'] = {'$ref': '#/$defs/count'}
+        snapshot = copy.deepcopy(FAKE_SNAPSHOT)
+        snapshot['servers'][0]['tools'][0]['inputSchema'] = local
+        registry = router.build_registry(snapshot, 'relevant')
+        result = registry.call('srv-lab', 'list_widgets',
+                               {'target': 'lab-a', 'limit': 1}, 'lab-a', 'read')
+        self.assertEqual(result['reason_code'], 'proposal_only')
+
+    def test_direct_call_refuses_read_tool_for_write_preview(self):
+        registry = router.build_registry(FAKE_SNAPSHOT, 'relevant')
+        result = registry.call('srv-lab', 'list_widgets', {'target': 'lab-a'},
+                               'lab-a', 'write-preview')
+        self.assertEqual(result['reason_code'], 'read_only_tool_for_write_intent')
+        self.assertNotIn('proposal', result)
+
+    def test_manifest_digest_tracks_routing_description_and_access(self):
+        baseline = router.build_registry(FAKE_SNAPSHOT, 'relevant').manifest_sha256
+        for field, value in [('description', 'different routing text'),
+                             ('annotations', {'readOnlyHint': False})]:
+            changed = copy.deepcopy(FAKE_SNAPSHOT)
+            changed['servers'][0]['tools'][0][field] = value
+            self.assertNotEqual(baseline, router.build_registry(
+                changed, 'relevant').manifest_sha256)
+
+    def test_input_schema_mutation_does_not_change_frozen_registry(self):
+        snapshot = copy.deepcopy(FAKE_SNAPSHOT)
+        registry = router.build_registry(snapshot, 'relevant')
+        snapshot['servers'][0]['tools'][0]['inputSchema']['properties']['limit']['type'] = 'string'
+        result = registry.call('srv-lab', 'list_widgets',
+                               {'target': 'lab-a', 'limit': 1}, 'lab-a', 'read')
+        self.assertEqual(result['reason_code'], 'proposal_only')
 
 
 if __name__ == "__main__":

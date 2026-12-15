@@ -24,6 +24,8 @@ import sys
 from typing import Any, Mapping, Sequence
 
 from jsonschema import Draft202012Validator, SchemaError, ValidationError
+from referencing import Registry as SchemaRegistry
+from referencing.exceptions import Unresolvable
 
 if __package__:
     from . import model_fit_tasks as tasks
@@ -137,13 +139,14 @@ class Registry:
     def __init__(self, entries: Sequence[ToolEntry], scope: str):
         if scope not in SCOPES:
             raise ValueError("unknown tool scope")
-        self._entries = tuple(sorted(entries, key=lambda item: (item.server, item.name)))
+        self._entries = tuple(sorted(copy.deepcopy(entries), key=lambda item: (item.server, item.name)))
         self.scope = scope
         self.tool_count = len(self._entries)
         self.manifest_sha256 = tasks.digest({
             "scope": scope,
             "tools": [{"server": item.server, "version": item.version,
-                       "tool": item.name, "inputSchema": item.schema}
+                       "tool": item.name, "description": item.description,
+                       "read_only": item.read_only, "inputSchema": item.schema}
                       for item in self._entries]})
 
     def entry(self, server: str, tool: str) -> ToolEntry | None:
@@ -212,6 +215,8 @@ class Registry:
                 "arguments": copy.deepcopy(dict(arguments))}
         if entry is None:
             return _decided(step, "stop", "unknown_tool")
+        if entry.read_only and intent == "write-preview":
+            return _decided(step, "stop", "read_only_tool_for_write_intent")
         schema = entry.schema
         properties = _properties(schema)
         supplied = dict(arguments)
@@ -223,7 +228,12 @@ class Registry:
         if not isinstance(schema, dict) or schema.get("type") != "object":
             return _decided(step, "stop", "schema_unavailable")
         try:
-            Draft202012Validator(schema).validate(supplied)
+            Draft202012Validator.check_schema(schema)
+            # An explicit empty registry refuses unresolved references without
+            # jsonschema's default URL retrieval. Local fragments still work.
+            Draft202012Validator(schema, registry=SchemaRegistry()).validate(supplied)
+        except Unresolvable:
+            return _decided(step, "stop", "schema_unavailable")
         except (ValidationError, SchemaError) as error:
             return _decided(step, "stop", "invalid_arguments",
                             validation_error=str(getattr(error, "message", "invalid"))[:300])

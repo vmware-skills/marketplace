@@ -184,6 +184,8 @@ The lexical scorer is a control stand-in, not a model or a learned router; no mo
 provider endpoint, MCP server or VMware target is contacted. A routed proposal is not
 evidence that fewer tools reduce tokens or improve a small model.
 
+The manifest digest includes descriptions and read/write hints used by routing, and registries copy input contracts. Direct calls enforce the same intent boundary as search. Schema validation uses an explicit offline reference registry: local fragments work, while unresolved external references stop without network retrieval.
+
 ## Share results
 
 See `results/README.md`. There are currently **no actual model measurements**. The

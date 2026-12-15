@@ -141,6 +141,8 @@ python model_fit_router.py summarize --traces out/routes --out out/route-summary
 词法打分器是对照用的替代实现，不是模型，也不是学习得到的路由；不会连接模型、服务端点、
 MCP server 或 VMware 目标。路由成功不等于少工具能降低 token 或改善小模型效果。
 
+manifest 摘要包含参与路由的描述及读写属性，注册表复制输入契约；直接调用与搜索遵守同一意图边界。schema 校验使用显式离线引用注册表：支持本地片段引用，无法解析的外部引用会停止，不联网取回。
+
 ## 评判结果与分享
 
 看 `results/README-CN.md`。目前**暂无真实模型实测结果**；仓库里的控制样例只证明判定器能识别正确答案和故意注入的错误，
