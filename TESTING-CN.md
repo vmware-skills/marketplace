@@ -10,3 +10,5 @@
 测试不隐式装依赖；记录源码 HEAD/diff、实际解释器/包身份、完整日志和最终退出码。
 更新依赖输入 requirements-test.in 后须重生成 requirements-test.txt。
 [英文正本](TESTING.md)。
+
+依赖锁需覆盖 Python 3.10+ 矩阵，使用 `uv pip compile --universal --python-version 3.10 requirements-test.in -o requirements-test.txt` 重生成。

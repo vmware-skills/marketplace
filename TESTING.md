@@ -14,5 +14,6 @@ separate, explicitly configured activities. A successful self-test is not a mode
 Preparation and execution are separate; `make test` never installs dependencies. Save the
 complete log and final exit status (both commands must pass), source HEAD/diff and the
 actual interpreter/package inventory. Missing dependencies are setup failures, not PASS.
-Update requirements-test.in and regenerate requirements-test.txt when inputs change.
+Update requirements-test.in and regenerate the universal lock for the supported Python 3.10+ matrix:
+`uv pip compile --universal --python-version 3.10 requirements-test.in -o requirements-test.txt`.
 [中文说明](TESTING-CN.md).
