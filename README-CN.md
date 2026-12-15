@@ -118,3 +118,5 @@ Monitor 不修改 VMware 基础设施，但仍可能在本地写入配置、审�
 - [复现动画与配音素材](media/vmware-skills-demo/README.md)。
 - [反馈问题或建议](https://github.com/vmware-skills/marketplace/issues)；具体组件缺陷请提交到对应仓库。
 - GitHub：https://github.com/vmware-skills · MIT 许可。
+
+测试：[测试入口与验收边界](TESTING-CN.md)。

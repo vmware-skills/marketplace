@@ -116,3 +116,5 @@ Choose a model with the [shared model-fit workflow](https://github.com/vmware-sk
 - [Reproduce the animations and audio](media/vmware-skills-demo/README.md).
 - [Share an issue or suggestion](https://github.com/vmware-skills/marketplace/issues). Component bugs belong in the relevant component repository.
 - GitHub: https://github.com/vmware-skills · MIT license.
+
+Testing: [test entry points and evidence boundaries](TESTING.md).
