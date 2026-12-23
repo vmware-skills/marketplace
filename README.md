@@ -1,5 +1,7 @@
 # VMware Skills
 
+New to MCP? Read the [MCP introduction, connection modes and safety/audit guide](docs/mcp-guide.md), then choose a [host configuration](docs/agent-hosts.md).
+
 Read [deployment, data-egress risks and MCP preparation](docs/mcp-preparation.md) before configuring a host; local MCP does not guarantee local-only data.
 
 AI-assisted automation for VMware operations teams: streamline repetitive checks, investigate with evidence, and follow reviewed workflows. Start with read-only Monitor; add focused modules when needed.

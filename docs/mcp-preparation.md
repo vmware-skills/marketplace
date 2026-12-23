@@ -1,5 +1,7 @@
 # Prepare MCP execution and data boundaries
 
+For the protocol concepts and step-by-step connection path, read the [MCP guide](mcp-guide.md). This page covers execution and data preparation in more depth.
+
 English · [简体中文](mcp-preparation-CN.md) · [Host guides](agent-hosts.md)
 
 Documentation guidance, observed 2026-12-01. No installation, server, model or backend was run to produce this update. Existing host guides retain their version/schema/runtime limitations.
