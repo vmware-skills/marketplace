@@ -1,5 +1,7 @@
 # VMware Skills
 
+首次接触 MCP？先看 [MCP 介绍、连接方式与安全审计指南](docs/mcp-guide-CN.md)，再选择[宿主配置](docs/agent-hosts-CN.md)。
+
 先看[部署位置、数据外发风险与 MCP 制备](docs/mcp-preparation-CN.md)，再配置宿主；本地 MCP 不保证数据留本地。
 
 面向 VMware 运维团队的 AI 辅助自动化：简化重复检查、依证据调查故障、按复核流程操作。从只读 Monitor 开始，按需增加专业模块。

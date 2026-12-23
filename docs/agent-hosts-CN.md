@@ -1,5 +1,7 @@
 # 连接你的 Agent 宿主
 
+MCP 的定位、stdio 与远程 HTTPS 的区别、连接验证和家族安全审计边界，先看 [MCP 指南](mcp-guide-CN.md)。
+
 先看[部署位置、数据外发风险与 MCP 制备](mcp-preparation-CN.md)，再配置宿主；本地 MCP 不保证数据留本地。
 
 [English](agent-hosts.md) · 简体中文

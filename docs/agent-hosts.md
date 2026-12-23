@@ -1,5 +1,7 @@
 # Connect your agent host
 
+For MCP positioning, stdio versus remote HTTPS, connection checks and family safety/audit boundaries, start with the [MCP guide](mcp-guide.md).
+
 Read [deployment, data-egress risks and MCP preparation](mcp-preparation.md) before configuring a host; local MCP does not guarantee local-only data.
 
 English · [简体中文](agent-hosts-CN.md)

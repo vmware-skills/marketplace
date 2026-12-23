@@ -1,5 +1,12 @@
 # Documentation release notes
 
+## MCP introduction and connection guide / MCP 介绍与连接指南
+
+- Added paired English/Chinese explanations of host/client/server/Skill/Policy responsibilities, stdio and Streamable HTTP connection modes, first-query verification, remote endpoint prerequisites, safety and audit limits, and layered troubleshooting.
+- 新增对应中英文说明，覆盖角色定位、两类连接、首次查询验证、远程端点前提、安全审计边界及分层排障；首页、宿主配置和制备文档互相导航。
+- Documentation only. No component pin/version changes, live configuration, backend calls or releases. Internal reference material is not included in public documentation.
+- 仅文档：不改组件 pin/版本、真实配置，不调用后端或发布；公开文档不包含内部参考原文。
+
 ## 2026-12-01 — MCP preparation and data boundaries / MCP 制备与数据边界
 
 - Added shared English/Chinese deployment, data-flow risk/control/validation and staged Monitor preparation guidance, linked before configuration in all four host guides and README/navigation.
