@@ -90,6 +90,20 @@ The security roadmap focuses on read-only access, controlled changes and verifia
 
 Start with one read-only investigation, then one bounded resource change, and verify the corresponding audit trail. Use synthetic refusal/failure cases before live acceptance. Keep source checks, local tests, actual client/backend trials and human review as separately identified evidence. Preserve denied, failed, timed-out and unknown outcomes. Operator-managed identities, native RBAC, secret storage and central retention remain deployment responsibilities. These paths do not expand the family into a generic gateway or enterprise identity platform.
 
+## Reproduce the source checks and identify the artifact
+
+The reviewed documentation base is marketplace `747e43a3`; the component onboarding links are Git documentation updates, with no package-version or release change. An installed wheel, Skill archive or MCPB can therefore contain earlier instructions. Record the component Git commit, installed distribution version and artifact SHA256 separately; use the source checks from that exact checkout, not a similarly named public package.
+
+After the selected repository's `make test-setup`, run `uv run --no-sync python -m pytest` with the following source paths. These are local/synthetic checks; retain their actual exit and platform skips, then separately execute the bounded client/backend acceptance described above.
+
+| Path | Executable source checks | What remains separate |
+|---|---|---|
+| Read-only access | Monitor [`tests/eval/regression/test_read_only_enforcement.py`](https://github.com/vmware-skills/VMware-Monitor/blob/62a5e54c2d951aa75e9e18090c39b0edce0b93a0/tests/eval/regression/test_read_only_enforcement.py); Policy [`tests/test_exposure.py`](https://github.com/vmware-skills/VMware-Policy/blob/c04668de5e11e6f015c4638c3c28dda7fb4c7077/tests/test_exposure.py) and `tests/test_roles_e2e.py` | Real target RBAC, outbound fields and host shell/file permissions |
+| Controlled changes | Pilot [`tests/test_confirm_needs_approval.py`](https://github.com/vmware-skills/VMware-Pilot/blob/eba3073efdbede73a105e55ab8215169a1e529c5/tests/test_confirm_needs_approval.py) and `tests/test_executor_preview_is_not_success.py` | Trusted independent approval binding, actual backend postcondition and asynchronous reconciliation |
+| Verifiable audit | Policy [`tests/test_audit_loss_visible.py`](https://github.com/vmware-skills/VMware-Policy/blob/c04668de5e11e6f015c4638c3c28dda7fb4c7077/tests/test_audit_loss_visible.py), `tests/test_audit_resolved_target.py` and `tests/test_cli_audited.py` | A real persisted record for the specific call, retention/export and approval-to-execution binding. The loss tests exercise visible best-effort degradation, not high-risk fail-closed behavior |
+
+Windows permission evidence is platform-specific: POSIX mode assertions do not establish NTFS ACL protection. Policy reports unknown token permissions where it cannot verify them; custom-role files with unknown permissions are refused. Preserve those outcomes and the component's native Windows validation scope. See the reviewed Policy [`fsperms.py`](https://github.com/vmware-skills/VMware-Policy/blob/c04668de5e11e6f015c4638c3c28dda7fb4c7077/vmware_policy/fsperms.py) and `roles.py` contracts.
+
 ## Troubleshoot in order
 
 | Observation | Check next |
