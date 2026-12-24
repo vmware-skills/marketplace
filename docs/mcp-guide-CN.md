@@ -90,6 +90,20 @@ flowchart LR
 
 先走通一次只读调查，再走通一次范围明确的资源变更，验证对应审计链。真实验收前用合成用例检查拒绝和失败。源码核查、本地测试、实际客户端/后端试用和人工评审分别署证据；保留拒绝、失败、超时和未知结果。身份、原生 RBAC、秘密存储和集中保留仍由部署方管理。三条路径不把家族扩展成通用网关或企业身份平台。
 
+## 复现源码检查并识别交付物
+
+本批已审文档基线是 marketplace `747e43a3`；组件导航属于 Git 文档更新，未改包版本或发布。因此已安装 wheel、Skill 归档或 MCPB 可能仍带旧说明。分别记录组件 Git commit、安装的 distribution 版本及工件 SHA256；在准确源码 checkout 运行检查，不以同名公开包替代。
+
+先在选定仓执行 `make test-setup`，再用 `uv run --no-sync python -m pytest` 加下面的源码路径。这些是本地/合成检查，保留实际退出与平台跳过；上文有边界的客户端/后端验收另做。
+
+| 路径 | 可执行源码检查 | 仍需单独验证 |
+|---|---|---|
+| 只读接入 | Monitor [`tests/eval/regression/test_read_only_enforcement.py`](https://github.com/vmware-skills/VMware-Monitor/blob/62a5e54c2d951aa75e9e18090c39b0edce0b93a0/tests/eval/regression/test_read_only_enforcement.py)；Policy [`tests/test_exposure.py`](https://github.com/vmware-skills/VMware-Policy/blob/c04668de5e11e6f015c4638c3c28dda7fb4c7077/tests/test_exposure.py) 和 `tests/test_roles_e2e.py` | 真实 target RBAC、实际外发字段、宿主 shell/文件权限 |
+| 受控变更 | Pilot [`tests/test_confirm_needs_approval.py`](https://github.com/vmware-skills/VMware-Pilot/blob/eba3073efdbede73a105e55ab8215169a1e529c5/tests/test_confirm_needs_approval.py) 和 `tests/test_executor_preview_is_not_success.py` | 可信独立批准绑定、真实后端后置条件、异步效果核实 |
+| 可核实审计 | Policy [`tests/test_audit_loss_visible.py`](https://github.com/vmware-skills/VMware-Policy/blob/c04668de5e11e6f015c4638c3c28dda7fb4c7077/tests/test_audit_loss_visible.py)、`tests/test_audit_resolved_target.py` 和 `tests/test_cli_audited.py` | 本次调用真实落盘记录、保留/导出及批准到执行绑定。丢失检查验证可见的尽力降级，不是高风险失败停止 |
+
+Windows 权限证据按平台区分：POSIX mode 断言不建立 NTFS ACL 保护。Policy 无法核实 token 权限时报告 unknown；自定义角色文件权限 unknown 时拒绝。保留这些结果和组件已验原生 Windows 范围，见已审 Policy [`fsperms.py`](https://github.com/vmware-skills/VMware-Policy/blob/c04668de5e11e6f015c4638c3c28dda7fb4c7077/vmware_policy/fsperms.py) 与 `roles.py` 契约。
+
 ## 按层排障
 
 | 现象 | 下一步检查 |
